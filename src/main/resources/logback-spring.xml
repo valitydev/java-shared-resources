@@ -4,7 +4,11 @@
     <springProperty scope="context" name="logbackAppender" source="logback.appender" defaultValue="COLOR_CONSOLE"/>
     <springProperty scope="context" name="loggingLevelRoot" source="logging.level.root" defaultValue="INFO"/>
 
-    <if condition='"${logbackAppender}".equals("COLOR_CONSOLE")'>
+    <condition class="ch.qos.logback.core.boolex.PropertyEqualityCondition">
+        <key>logbackAppender</key>
+        <value>COLOR_CONSOLE</value>
+    </condition>
+    <if>
         <then>
             <appender name="COLOR_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
                 <encoder>
@@ -20,7 +24,11 @@
         </then>
     </if>
 
-    <if condition='"${logbackAppender}".equals("DEFAULT_CONSOLE")'>
+    <condition class="ch.qos.logback.core.boolex.PropertyEqualityCondition">
+        <key>logbackAppender</key>
+        <value>DEFAULT_CONSOLE</value>
+    </condition>
+    <if>
         <then>
             <appender name="DEFAULT_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
                 <encoder>
@@ -35,7 +43,11 @@
         </then>
     </if>
 
-    <if condition='"${logbackAppender}".equals("JSON_K8S_CONSOLE")'>
+    <condition class="ch.qos.logback.core.boolex.PropertyEqualityCondition">
+        <key>logbackAppender</key>
+        <value>JSON_K8S_CONSOLE</value>
+    </condition>
+    <if>
         <then>
             <appender name="JSON_K8S_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
                 <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
